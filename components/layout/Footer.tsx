@@ -19,7 +19,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#F5F5F5]"
+              className="inline-flex items-center gap-2.5 text-sm font-medium text-[#F5F5F5] transition-opacity hover:opacity-85"
             >
               <Image
                 src={withBasePath("/icons/yt-video-downloader.ico")}
@@ -36,9 +36,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#F5F5F5]">
-              Product
-            </h2>
+            <h2 className="text-xs font-medium text-[#687080]">Product</h2>
             <ul className="mt-3 space-y-2.5 text-sm">
               <li>
                 <Link
@@ -84,9 +82,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#F5F5F5]">
-              Project
-            </h2>
+            <h2 className="text-xs font-medium text-[#687080]">Project</h2>
             <ul className="mt-3 space-y-2.5 text-sm">
               <li>
                 <a
@@ -95,7 +91,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-[#9298A5] transition-colors hover:text-[#F5F5F5]"
                 >
-                  GitHub Repository
+                  GitHub repository
                 </a>
               </li>
               <li>
@@ -115,21 +111,21 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-[#9298A5] transition-colors hover:text-[#F5F5F5]"
                 >
-                  Issues &amp; Bug Reports
+                  Issues &amp; bug reports
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/[0.08] pt-6 text-xs leading-relaxed text-[#9298A5] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/[0.08] pt-6 text-xs leading-relaxed text-[#687080] sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {PRODUCT_NAME}. Public domain software under{" "}
             <a
               href={`${GITHUB_REPO_URL}/blob/main/LICENSE`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#F5F5F5] underline underline-offset-2 hover:text-[#648BFF]"
+              className="text-[#9298A5] underline underline-offset-2 transition-colors hover:text-[#F5F5F5]"
             >
               The Unlicense
             </a>
@@ -143,4 +139,3 @@ export function Footer() {
     </footer>
   );
 }
-

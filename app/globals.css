@@ -6,9 +6,11 @@
   --bg-secondary: #191D27;
   --text-primary: #F5F5F5;
   --text-secondary: #9298A5;
+  --text-muted: #687080;
   --accent: #648BFF;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(255, 255, 255, 0.16);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -31,15 +33,57 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Accessible focus styles */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Restrained entrance motion */
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fade-rise 480ms var(--ease-out-expo) both;
+}
+
+.animate-enter-delay-1 {
+  animation: fade-rise 480ms var(--ease-out-expo) 70ms both;
+}
+
+.animate-enter-delay-2 {
+  animation: fade-rise 520ms var(--ease-out-expo) 140ms both;
+}
+
+.animate-enter-delay-3 {
+  animation: fade-rise 560ms var(--ease-out-expo) 210ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-delay-1,
+  .animate-enter-delay-2,
+  .animate-enter-delay-3 {
+    animation: none;
+  }
 }
 
 /* Documentation markdown prose styling */

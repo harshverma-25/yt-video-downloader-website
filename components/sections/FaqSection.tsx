@@ -13,7 +13,7 @@ export function FaqSection({ showStandaloneLink = true }: FaqSectionProps) {
       <Container>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
+            <h2 className="text-2xl font-medium tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
               Frequently asked questions
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9298A5] sm:text-base">

@@ -34,7 +34,7 @@ export function Navbar() {
         >
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F5F5F5] transition-opacity hover:opacity-90"
+            className="flex items-center gap-2.5 text-sm font-medium tracking-tight text-[#F5F5F5] transition-opacity hover:opacity-85"
             onClick={() => setMobileOpen(false)}
           >
             <Image
@@ -53,7 +53,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm transition-colors ${
+                className={`text-sm transition-colors duration-150 ${
                   isActive(item.href)
                     ? "font-medium text-[#F5F5F5]"
                     : "text-[#9298A5] hover:text-[#F5F5F5]"
@@ -66,19 +66,19 @@ export function Navbar() {
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-[#9298A5] transition-colors hover:text-[#F5F5F5]"
+              className="inline-flex items-center gap-1.5 text-sm text-[#9298A5] transition-colors duration-150 hover:text-[#F5F5F5]"
             >
               <span>GitHub</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+              <ExternalLink strokeWidth={1.5} className="h-3.5 w-3.5 text-[#687080]" aria-hidden="true" />
             </a>
           </div>
 
           <div className="hidden items-center gap-3 md:flex">
             <Link
               href="/download/"
-              className="inline-flex items-center gap-2 rounded-[10px] bg-[#648BFF] px-3.5 py-2 text-sm font-medium text-[#0B0D12] transition-colors hover:bg-[#7A9CFF]"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-[#648BFF] px-3.5 py-2 text-sm font-medium text-[#0B0D12] transition-[background-color,transform] duration-150 hover:bg-[#7A9CFF] active:scale-[0.98]"
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
+              <Download strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
               <span>Download</span>
             </Link>
           </div>
@@ -93,9 +93,9 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X strokeWidth={1.5} className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu strokeWidth={1.5} className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </nav>
@@ -129,15 +129,15 @@ export function Navbar() {
                 className="flex items-center justify-between rounded-[10px] px-3 py-2.5 text-sm text-[#9298A5] transition-colors hover:bg-[#141720] hover:text-[#F5F5F5]"
               >
                 <span>GitHub</span>
-                <ExternalLink className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                <ExternalLink strokeWidth={1.5} className="h-3.5 w-3.5 text-[#687080]" aria-hidden="true" />
               </a>
               <div className="pt-2">
                 <Link
                   href="/download/"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#648BFF] px-4 py-2.5 text-sm font-medium text-[#0B0D12] transition-colors hover:bg-[#7A9CFF]"
+                  className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#648BFF] px-4 py-2.5 text-sm font-medium text-[#0B0D12] transition-colors hover:bg-[#7A9CFF] active:scale-[0.99]"
                 >
-                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <Download strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
                   <span>Download for Windows</span>
                 </Link>
               </div>
@@ -148,4 +148,3 @@ export function Navbar() {
     </header>
   );
 }
-

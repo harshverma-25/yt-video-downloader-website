@@ -33,8 +33,8 @@ export default function DownloadPage() {
           <div className="grid gap-6 md:grid-cols-2">
             {/* System requirements */}
             <div className="rounded-[12px] border border-white/[0.08] bg-[#141720] p-6">
-              <div className="flex items-center gap-2 text-base font-semibold text-[#F5F5F5]">
-                <CheckCircle2 className="h-4 w-4 text-[#648BFF]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-base font-medium text-[#F5F5F5]">
+                <CheckCircle2 strokeWidth={1.5} className="h-4 w-4 text-[#9298A5]" aria-hidden="true" />
                 <h2>System requirements</h2>
               </div>
               <dl className="mt-4 space-y-3 text-sm">
@@ -59,8 +59,8 @@ export default function DownloadPage() {
 
             {/* Release notes & updates */}
             <div className="rounded-[12px] border border-white/[0.08] bg-[#141720] p-6">
-              <div className="flex items-center gap-2 text-base font-semibold text-[#F5F5F5]">
-                <RefreshCw className="h-4 w-4 text-[#648BFF]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-base font-medium text-[#F5F5F5]">
+                <RefreshCw strokeWidth={1.5} className="h-4 w-4 text-[#9298A5]" aria-hidden="true" />
                 <h2>Updating &amp; release notes</h2>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#9298A5]">
@@ -99,8 +99,8 @@ export default function DownloadPage() {
           <div className="grid gap-6 md:grid-cols-2">
             {/* Installation instructions */}
             <div className="rounded-[12px] border border-white/[0.08] bg-[#141720] p-6">
-              <div className="flex items-center gap-2 text-base font-semibold text-[#F5F5F5]">
-                <ShieldCheck className="h-4 w-4 text-[#648BFF]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-base font-medium text-[#F5F5F5]">
+                <ShieldCheck strokeWidth={1.5} className="h-4 w-4 text-[#9298A5]" aria-hidden="true" />
                 <h2>Installation instructions</h2>
               </div>
               <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-[#9298A5]">
@@ -131,8 +131,8 @@ export default function DownloadPage() {
 
             {/* SHA-256 verification */}
             <div className="rounded-[12px] border border-white/[0.08] bg-[#141720] p-6">
-              <div className="flex items-center gap-2 text-base font-semibold text-[#F5F5F5]">
-                <Terminal className="h-4 w-4 text-[#648BFF]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-base font-medium text-[#F5F5F5]">
+                <Terminal strokeWidth={1.5} className="h-4 w-4 text-[#9298A5]" aria-hidden="true" />
                 <h2>SHA-256 verification</h2>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#9298A5]">

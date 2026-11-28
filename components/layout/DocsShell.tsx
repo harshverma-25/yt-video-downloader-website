@@ -17,7 +17,7 @@ export function DocsShell({ docs, activeSlug, children }: DocsShellProps) {
           {/* Sidebar */}
           <aside aria-label="Documentation navigation">
             <div className="rounded-[12px] border border-white/[0.08] bg-[#141720] p-4 lg:sticky lg:top-24">
-              <p className="px-2 text-xs font-semibold uppercase tracking-wider text-[#9298A5]">
+              <p className="px-2 text-xs font-medium text-[#687080]">
                 Documentation
               </p>
               <nav className="mt-3 flex flex-col gap-1">
