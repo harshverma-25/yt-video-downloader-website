@@ -18,11 +18,19 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${PRODUCT_NAME} — Windows Desktop Media Downloader`,
+    default: `${PRODUCT_NAME} — Free Windows Desktop Video & Audio Downloader`,
     template: `%s — ${PRODUCT_NAME}`,
   },
   description:
-    "A straightforward Windows desktop application for managing supported media downloads, with quality selection, playlist support, MP3 extraction, and a batch queue.",
+    "Download YouTube videos, playlists, and MP3 audio on Windows 10 and 11 with YT Video Downloader—a free, open-source desktop app built with Python and PySide6.",
+  keywords: [
+    "YT Video Downloader",
+    "YouTube video downloader Windows",
+    "YouTube playlist downloader",
+    "YouTube to MP3 Windows desktop app",
+    "open source video downloader",
+    "yt-dlp GUI Windows",
+  ],
   icons: {
     icon: withBasePath("/icons/yt-video-downloader.ico"),
   },

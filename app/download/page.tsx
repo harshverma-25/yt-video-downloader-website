@@ -3,13 +3,15 @@ import { ArrowUpRight, CheckCircle2, ShieldCheck, RefreshCw, Terminal } from "lu
 import { Container } from "@/components/ui/Container";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { DownloadSection } from "@/components/sections/DownloadSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { GITHUB_LATEST_RELEASE_URL, GITHUB_RELEASES_URL } from "@/lib/constants";
 import { buildMetadata } from "@/lib/metadata";
+import { getBreadcrumbSchema, getSoftwareApplicationSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Download",
+  title: "Download for Windows 10 & 11 (.exe / Portable .zip)",
   description:
-    "Download YT Video Downloader for Windows 10 and 11 (64-bit). Choose between the Windows Installer (.exe) or Portable ZIP, view system requirements, and verify SHA-256 hashes.",
+    "Download YT Video Downloader for 64-bit Windows 10 and 11. Choose the Windows Installer (.exe) or Portable ZIP, check system requirements, and verify SHA-256 hashes.",
   path: "/download/",
 });
 
@@ -18,6 +20,13 @@ const SHA256_COMMAND = `Get-FileHash .\\YT-Video-Downloader-Setup.exe -Algorithm
 export default function DownloadPage() {
   return (
     <>
+      <JsonLd data={getSoftwareApplicationSchema()} />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Download", path: "/download/" },
+        ])}
+      />
       <DownloadSection showAllReleasesPageLink={false} headingAs="h1" />
 
       <section className="py-10 sm:py-12">

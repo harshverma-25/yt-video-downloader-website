@@ -5,21 +5,32 @@ interface PageMetadataInput {
   title: string;
   description: string;
   path: string;
+  absoluteTitle?: boolean;
 }
 
 export function buildMetadata({
   title,
   description,
   path,
+  absoluteTitle = false,
 }: PageMetadataInput): Metadata {
   const normalizedPath = path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
-  const fullTitle =
-    path === "/" ? `${PRODUCT_NAME} — Windows Desktop Media Downloader` : `${title} — ${PRODUCT_NAME}`;
+  const fullTitle = absoluteTitle ? title : `${title} — ${PRODUCT_NAME}`;
 
   return {
-    title: fullTitle,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     alternates: {
       canonical: canonicalUrl,
     },
@@ -29,12 +40,13 @@ export function buildMetadata({
       url: canonicalUrl,
       siteName: PRODUCT_NAME,
       type: "website",
+      locale: "en_US",
       images: [
         {
           url: `${SITE_URL}/images/preview.png`,
-          width: 1280,
-          height: 720,
-          alt: `${PRODUCT_NAME} desktop application interface`,
+          width: 1366,
+          height: 768,
+          alt: `${PRODUCT_NAME} Windows desktop application interface`,
         },
       ],
     },
@@ -49,4 +61,3 @@ export function buildMetadata({
     },
   };
 }
-

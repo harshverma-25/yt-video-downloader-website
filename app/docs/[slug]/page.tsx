@@ -2,8 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DocsShell } from "@/components/layout/DocsShell";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PRODUCT_NAME, SITE_URL } from "@/lib/constants";
 import { getAllDocs, getDocBySlug } from "@/lib/docs";
 import { buildMetadata } from "@/lib/metadata";
+import { getBreadcrumbSchema } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -55,6 +58,26 @@ export default async function DocDetailPage({
 
   return (
     <DocsShell docs={docs} activeSlug={doc.slug}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          headline: doc.title,
+          description: doc.description,
+          url: `${SITE_URL}/docs/${doc.slug}/`,
+          about: {
+            "@type": "SoftwareApplication",
+            name: PRODUCT_NAME,
+          },
+        }}
+      />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Documentation", path: "/docs/" },
+          { name: doc.title, path: `/docs/${doc.slug}/` },
+        ])}
+      />
       <article>
         <header className="border-b border-white/[0.08] pb-6">
           <div className="flex items-center gap-2 text-xs text-[#9298A5]">

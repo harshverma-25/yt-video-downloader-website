@@ -1,20 +1,29 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Accordion } from "@/components/ui/Accordion";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQ_ITEMS } from "@/lib/data";
 import { GITHUB_ISSUES_URL } from "@/lib/constants";
 import { buildMetadata } from "@/lib/metadata";
+import { getBreadcrumbSchema, getFaqSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "FAQ",
+  title: "FAQ — Windows Support, SmartScreen & Dependencies",
   description:
-    "Frequently asked questions about YT Video Downloader: licensing, supported Windows versions, installer vs. portable, SmartScreen, dependencies, and bug reporting.",
+    "Frequently asked questions about YT Video Downloader: free licensing, supported Windows versions, installer vs. portable, SmartScreen, dependencies, and bug reporting.",
   path: "/faq/",
 });
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={getFaqSchema()} />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "FAQ", path: "/faq/" },
+        ])}
+      />
       <section className="relative overflow-hidden pt-14 pb-4 sm:pt-20">
         <div
           aria-hidden="true"

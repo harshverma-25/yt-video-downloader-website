@@ -2,18 +2,26 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FeaturesSection } from "@/components/sections/FeaturesSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
+import { getBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Features",
+  title: "Features — 8K/4K Video, Playlist Inspector & MP3 Extraction",
   description:
-    "Explore YT Video Downloader features: quality selection up to 8K, YouTube playlist inspector, MP3 audio extraction, batch download queue, and automatic dependency management.",
+    "Explore YT Video Downloader features: quality selection up to 8K, YouTube playlist inspector, MP3 audio extraction, batch download queue, and automatic dependency setup.",
   path: "/features/",
 });
 
 export default function FeaturesPage() {
   return (
     <>
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Features", path: "/features/" },
+        ])}
+      />
       <section className="relative overflow-hidden pt-14 pb-4 sm:pt-20">
         <div
           aria-hidden="true"
