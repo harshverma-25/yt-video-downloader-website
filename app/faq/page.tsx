@@ -15,12 +15,16 @@ export const metadata = buildMetadata({
 export default function FaqPage() {
   return (
     <>
-      <section className="border-b border-white/[0.08] py-12 sm:py-16">
-        <Container>
-          <h1 className="text-3xl font-semibold tracking-tight text-[#F5F5F5] sm:text-4xl">
+      <section className="relative overflow-hidden pt-14 pb-4 sm:pt-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[260px] bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(100,139,255,0.09),transparent_72%)]"
+        />
+        <Container className="relative">
+          <h1 className="animate-enter text-3xl font-medium tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl">
             Frequently asked questions
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
+          <p className="animate-enter-delay-1 mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
             Answers to common questions about installing, updating, and using YT Video Downloader on Windows.
           </p>
         </Container>
@@ -30,7 +34,7 @@ export default function FaqPage() {
         <Container>
           <Accordion items={FAQ_ITEMS} />
 
-          <div className="mt-10 rounded-[12px] border border-white/[0.08] bg-[#141720] p-6 text-sm text-[#9298A5]">
+          <div className="glass-surface mt-8 rounded-[14px] p-6 text-sm text-[#9298A5]">
             Need more help? Check the{" "}
             <Link href="/docs/troubleshooting/" className="text-[#648BFF] underline underline-offset-2">
               Troubleshooting guide
@@ -51,4 +55,3 @@ export default function FaqPage() {
     </>
   );
 }
-

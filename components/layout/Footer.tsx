@@ -13,7 +13,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#0B0D12]">
+    <footer className="border-t border-white/[0.08] bg-[#0B0D12]/90">
       <Container className="py-12">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -26,7 +26,7 @@ export function Footer() {
                 alt={`${PRODUCT_NAME} icon`}
                 width={20}
                 height={20}
-                className="h-5 w-5 rounded-[5px]"
+                className="h-5 w-5 rounded-[6px]"
               />
               <span>{PRODUCT_NAME}</span>
             </Link>

@@ -6,23 +6,27 @@ import { GITHUB_REPO_URL } from "@/lib/constants";
 
 export function HeroSection() {
   return (
-    <section className="pt-14 pb-10 sm:pt-20 sm:pb-12">
-      <Container>
-        <div className="max-w-3xl">
-          <div className="animate-enter flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#687080] tabular-nums">
-            <span className="text-[#9298A5]">Windows 10 / 11 (64-bit)</span>
-            <span aria-hidden="true">/</span>
-            <span>Open Source (The Unlicense)</span>
-            <span aria-hidden="true">/</span>
+    <section className="relative overflow-hidden pt-14 pb-10 sm:pt-20 sm:pb-12">
+      {/* Subtle top studio atmosphere behind the hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(100,139,255,0.11),transparent_72%)]"
+      />
+
+      <Container className="relative">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <div className="animate-enter glass-surface inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full px-3.5 py-1.5 font-mono text-xs text-[#9298A5] tabular-nums">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#648BFF]" aria-hidden="true" />
+            <span className="text-[#F5F5F5]">Windows 10 / 11</span>
+            <span className="text-[#687080]" aria-hidden="true">&middot;</span>
+            <span>Open Source</span>
+            <span className="text-[#687080]" aria-hidden="true">&middot;</span>
             <span>
-              Latest{" "}
-              <span className="text-[#F5F5F5]">
-                <ReleaseVersionText />
-              </span>
+              <ReleaseVersionText />
             </span>
           </div>
 
-          <h1 className="animate-enter-delay-1 mt-5 text-4xl font-medium tracking-[-0.03em] text-[#F5F5F5] sm:text-5xl sm:leading-[1.1]">
+          <h1 className="animate-enter-delay-1 mt-6 text-4xl font-medium tracking-[-0.035em] text-[#F5F5F5] sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
             Download media. Keep it simple.
           </h1>
 
@@ -30,10 +34,10 @@ export function HeroSection() {
             A straightforward Windows desktop application for managing supported media downloads, with quality selection, playlist support and a clean interface.
           </p>
 
-          <div className="animate-enter-delay-3 mt-8 flex flex-wrap items-center gap-3">
+          <div className="animate-enter-delay-3 mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/download/"
-              className="inline-flex items-center gap-2 rounded-[10px] bg-[#648BFF] px-5 py-2.5 text-sm font-medium text-[#0B0D12] transition-[background-color,transform] duration-150 hover:bg-[#7A9CFF] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-[#648BFF] px-5 py-2.5 text-sm font-medium text-[#0B0D12] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28)] transition-[background-color,transform] duration-150 hover:bg-[#7A9CFF] active:scale-[0.98]"
             >
               <Download strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
               <span>Download for Windows</span>
@@ -42,7 +46,7 @@ export function HeroSection() {
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[10px] border border-white/[0.12] bg-[#141720] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-[background-color,border-color,transform] duration-150 hover:border-white/[0.22] hover:bg-[#191D27] active:scale-[0.98]"
+              className="glass-surface glass-surface-hover inline-flex items-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] active:scale-[0.98]"
             >
               <svg
                 viewBox="0 0 24 24"

@@ -64,7 +64,7 @@ export default async function DocDetailPage({
             <span aria-hidden="true">/</span>
             <span className="text-[#F5F5F5]">{doc.title}</span>
           </div>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#F5F5F5] sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-medium tracking-[-0.025em] text-[#F5F5F5] sm:text-4xl">
             {doc.title}
           </h1>
           <p className="mt-2.5 text-base leading-relaxed text-[#9298A5]">
@@ -84,10 +84,10 @@ export default async function DocDetailPage({
           {prevDoc ? (
             <Link
               href={`/docs/${prevDoc.slug}/`}
-              className="flex flex-col rounded-[10px] border border-white/[0.08] bg-[#141720] p-4 transition-colors hover:border-white/[0.16]"
+              className="glass-surface glass-surface-hover flex flex-col rounded-[12px] p-4"
             >
-              <span className="inline-flex items-center gap-1 text-xs text-[#9298A5]">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 text-xs text-[#687080]">
+                <ArrowLeft strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
                 Previous
               </span>
               <span className="mt-1 text-sm font-medium text-[#F5F5F5]">
@@ -101,11 +101,11 @@ export default async function DocDetailPage({
           {nextDoc && (
             <Link
               href={`/docs/${nextDoc.slug}/`}
-              className="flex flex-col items-end rounded-[10px] border border-white/[0.08] bg-[#141720] p-4 text-right transition-colors hover:border-white/[0.16]"
+              className="glass-surface glass-surface-hover flex flex-col items-end rounded-[12px] p-4 text-right"
             >
-              <span className="inline-flex items-center gap-1 text-xs text-[#9298A5]">
+              <span className="inline-flex items-center gap-1 text-xs text-[#687080]">
                 Next
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
               <span className="mt-1 text-sm font-medium text-[#F5F5F5]">
                 {nextDoc.title}

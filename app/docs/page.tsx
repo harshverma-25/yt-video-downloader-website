@@ -18,10 +18,10 @@ export default function DocsOverviewPage() {
     <DocsShell docs={docs}>
       <div className="border-b border-white/[0.08] pb-6">
         <div className="inline-flex items-center gap-2 text-xs font-medium text-[#648BFF]">
-          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+          <BookOpen strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Guides</span>
         </div>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#F5F5F5] sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-[#F5F5F5] sm:text-4xl">
           Documentation
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
@@ -34,10 +34,10 @@ export default function DocsOverviewPage() {
           <Link
             key={doc.slug}
             href={`/docs/${doc.slug}/`}
-            className="group flex flex-col justify-between rounded-[12px] border border-white/[0.08] bg-[#141720] p-5 transition-colors hover:border-white/[0.18] hover:bg-[#191D27]"
+            className="glass-surface glass-surface-hover group flex flex-col justify-between rounded-[14px] p-5"
           >
             <div>
-              <h2 className="text-base font-semibold text-[#F5F5F5]">
+              <h2 className="text-base font-medium text-[#F5F5F5]">
                 {doc.title}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#9298A5]">
@@ -47,7 +47,8 @@ export default function DocsOverviewPage() {
             <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#648BFF]">
               <span>Read guide</span>
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                strokeWidth={1.5}
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </span>
@@ -57,4 +58,3 @@ export default function DocsOverviewPage() {
     </DocsShell>
   );
 }
-

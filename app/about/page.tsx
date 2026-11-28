@@ -12,12 +12,16 @@ export const metadata = buildMetadata({
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-white/[0.08] py-12 sm:py-16">
-        <Container>
-          <h1 className="text-3xl font-semibold tracking-tight text-[#F5F5F5] sm:text-4xl">
+      <section className="relative overflow-hidden pt-14 pb-4 sm:pt-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[260px] bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(100,139,255,0.09),transparent_72%)]"
+        />
+        <Container className="relative">
+          <h1 className="animate-enter text-3xl font-medium tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl">
             About YT Video Downloader
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
+          <p className="animate-enter-delay-1 mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
             An open-source Windows desktop application built to provide a clean graphical interface over modern media extraction tools.
           </p>
         </Container>
@@ -25,13 +29,13 @@ export default function AboutPage() {
 
       <section className="py-12 sm:py-16">
         <Container>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-[12px] border border-white/[0.08] bg-[#141720] p-6">
-              <h2 className="text-lg font-semibold text-[#F5F5F5]">Technology &amp; attribution</h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="glass-surface rounded-[14px] p-6">
+              <h2 className="text-lg font-medium text-[#F5F5F5]">Technology &amp; attribution</h2>
               <p className="mt-3 text-sm leading-relaxed text-[#9298A5]">
                 YT Video Downloader is written in Python using PySide6 (Qt) for its native Windows interface, packaged with PyInstaller and Inno Setup, and powered by established open-source tools:
               </p>
-              <ul className="mt-4 space-y-2 text-sm text-[#9298A5]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#9298A5]">
                 <li>
                   <strong className="font-medium text-[#F5F5F5]">yt-dlp:</strong> Core media extraction and multi-fragment download engine.
                 </li>
@@ -44,12 +48,15 @@ export default function AboutPage() {
               </ul>
             </div>
 
-            <div className="rounded-[12px] border border-white/[0.08] bg-[#141720] p-6">
-              <h2 className="text-lg font-semibold text-[#F5F5F5]">License &amp; responsible use</h2>
+            <div className="glass-surface rounded-[14px] p-6">
+              <h2 className="text-lg font-medium text-[#F5F5F5]">License &amp; responsible use</h2>
               <p className="mt-3 text-sm leading-relaxed text-[#9298A5]">
                 This project is released into the public domain under{" "}
                 <strong className="font-medium text-[#F5F5F5]">The Unlicense</strong>. Originally forked and customized from open-source work by{" "}
-                <code className="font-mono text-xs text-[#F5F5F5]">dsymbol</code>, it is maintained as an independent project.
+                <code className="rounded-[6px] border border-white/[0.08] bg-[#191D27] px-1.5 py-0.5 font-mono text-xs text-[#F5F5F5]">
+                  dsymbol
+                </code>
+                , it is maintained as an independent project.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#9298A5]">
                 Users must only download content they own, have explicit permission to download, or are otherwise legally authorized to download under applicable copyright law and platform terms of service.
@@ -87,4 +94,3 @@ export default function AboutPage() {
     </>
   );
 }
-

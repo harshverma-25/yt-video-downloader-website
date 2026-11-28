@@ -14,12 +14,16 @@ export const metadata = buildMetadata({
 export default function FeaturesPage() {
   return (
     <>
-      <section className="border-b border-white/[0.08] py-12 sm:py-16">
-        <Container>
-          <h1 className="text-3xl font-semibold tracking-tight text-[#F5F5F5] sm:text-4xl">
+      <section className="relative overflow-hidden pt-14 pb-4 sm:pt-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[260px] bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(100,139,255,0.09),transparent_72%)]"
+        />
+        <Container className="relative">
+          <h1 className="animate-enter text-3xl font-medium tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl">
             Features
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
+          <p className="animate-enter-delay-1 mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
             Everything included in YT Video Downloader—from resolution presets and playlist inspection to automatic dependency management.
           </p>
         </Container>
@@ -27,11 +31,11 @@ export default function FeaturesPage() {
 
       <FeaturesSection showDetails showMoreLink={false} />
 
-      <section className="py-14 sm:py-16">
+      <section className="py-12 sm:py-16">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-6 rounded-[12px] border border-white/[0.08] bg-[#141720] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="glass-surface flex flex-col items-start justify-between gap-6 rounded-[14px] p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
-              <h2 className="text-lg font-semibold text-[#F5F5F5]">
+              <h2 className="text-lg font-medium text-[#F5F5F5]">
                 Ready to try it on Windows?
               </h2>
               <p className="mt-1 text-sm text-[#9298A5]">
@@ -41,14 +45,14 @@ export default function FeaturesPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/download/"
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#648BFF] px-4 py-2.5 text-sm font-medium text-[#0B0D12] transition-colors hover:bg-[#7A9CFF]"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#648BFF] px-4 py-2.5 text-sm font-medium text-[#0B0D12] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28)] transition-[background-color,transform] duration-150 hover:bg-[#7A9CFF] active:scale-[0.98]"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Download strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
                 <span>Download</span>
               </Link>
               <Link
                 href="/docs/usage/"
-                className="inline-flex items-center rounded-[10px] border border-white/[0.12] bg-[#191D27] px-4 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-white/[0.22]"
+                className="glass-surface glass-surface-hover inline-flex items-center rounded-[10px] px-4 py-2.5 text-sm font-medium text-[#F5F5F5] active:scale-[0.98]"
               >
                 Read usage docs
               </Link>
@@ -59,4 +63,3 @@ export default function FeaturesPage() {
     </>
   );
 }
-
