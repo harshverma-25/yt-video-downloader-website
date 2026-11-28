@@ -1,5 +1,5 @@
 export const BASE_PATH = "";
-export const SITE_URL = "https://yt-video-downloader.pages.dev";
+export const SITE_URL = "https://yt-video-downloader-website.pages.dev";
 export const PRODUCT_NAME = "YT Video Downloader";
 
 export const REPO_OWNER = "harshverma-25";
