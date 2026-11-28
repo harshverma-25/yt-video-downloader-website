@@ -6,6 +6,9 @@ interface PageMetadataInput {
   description: string;
   path: string;
   absoluteTitle?: boolean;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 export function buildMetadata({
@@ -13,6 +16,9 @@ export function buildMetadata({
   description,
   path,
   absoluteTitle = false,
+  type = "website",
+  publishedTime,
+  modifiedTime,
 }: PageMetadataInput): Metadata {
   const normalizedPath = path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
@@ -39,14 +45,16 @@ export function buildMetadata({
       description,
       url: canonicalUrl,
       siteName: PRODUCT_NAME,
-      type: "website",
+      type,
       locale: "en_US",
+      ...(publishedTime ? { publishedTime } : {}),
+      ...(modifiedTime ? { modifiedTime } : {}),
       images: [
         {
-          url: `${SITE_URL}/images/preview.png`,
-          width: 1366,
-          height: 768,
-          alt: `${PRODUCT_NAME} Windows desktop application interface`,
+          url: `${SITE_URL}/images/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: `${PRODUCT_NAME} — Open-Source Windows Desktop App`,
         },
       ],
     },
@@ -54,7 +62,7 @@ export function buildMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [`${SITE_URL}/images/preview.png`],
+      images: [`${SITE_URL}/images/og-image.png`],
     },
     icons: {
       icon: withBasePath("/icons/yt-video-downloader.ico"),

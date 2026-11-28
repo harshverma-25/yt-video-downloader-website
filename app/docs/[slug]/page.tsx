@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DocsShell } from "@/components/layout/DocsShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PRODUCT_NAME, SITE_URL } from "@/lib/constants";
 import { getAllDocs, getDocBySlug } from "@/lib/docs";
 import { buildMetadata } from "@/lib/metadata";
@@ -80,14 +81,14 @@ export default async function DocDetailPage({
       />
       <article>
         <header className="border-b border-white/[0.08] pb-6">
-          <div className="flex items-center gap-2 text-xs text-[#9298A5]">
-            <Link href="/docs/" className="hover:text-[#F5F5F5]">
-              Documentation
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#F5F5F5]">{doc.title}</span>
-          </div>
-          <h1 className="mt-3 text-3xl font-medium tracking-[-0.025em] text-[#F5F5F5] sm:text-4xl">
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Documentation", href: "/docs/" },
+              { name: doc.title },
+            ]}
+          />
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-[#F5F5F5] sm:text-4xl">
             {doc.title}
           </h1>
           <p className="mt-2.5 text-base leading-relaxed text-[#9298A5]">

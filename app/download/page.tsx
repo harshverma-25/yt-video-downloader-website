@@ -1,18 +1,24 @@
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, ShieldCheck, RefreshCw, Terminal } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { DownloadSection } from "@/components/sections/DownloadSection";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { GITHUB_LATEST_RELEASE_URL, GITHUB_RELEASES_URL } from "@/lib/constants";
+import {
+  GITHUB_LATEST_RELEASE_URL,
+  GITHUB_RELEASES_URL,
+  GITHUB_REPO_URL,
+} from "@/lib/constants";
 import { buildMetadata } from "@/lib/metadata";
 import { getBreadcrumbSchema, getSoftwareApplicationSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Download for Windows 10 & 11 (.exe / Portable .zip)",
+  title: "Download YT Video Downloader for Windows",
   description:
-    "Download YT Video Downloader for 64-bit Windows 10 and 11. Choose the Windows Installer (.exe) or Portable ZIP, check system requirements, and verify SHA-256 hashes.",
+    "Get the latest YT Video Downloader for Windows. Choose the installer or portable ZIP, review system requirements and follow the installation guide.",
   path: "/download/",
+  absoluteTitle: true,
 });
 
 const SHA256_COMMAND = `Get-FileHash .\\YT-Video-Downloader-Setup.exe -Algorithm SHA256\nGet-FileHash .\\YT-Video-Downloader-Portable.zip -Algorithm SHA256`;
@@ -27,6 +33,13 @@ export default function DownloadPage() {
           { name: "Download", path: "/download/" },
         ])}
       />
+
+      <div className="pt-8">
+        <Container>
+          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Download" }]} />
+        </Container>
+      </div>
+
       <DownloadSection showAllReleasesPageLink={false} headingAs="h1" />
 
       <section className="py-10 sm:py-12">
@@ -62,7 +75,7 @@ export default function DownloadPage() {
             <div className="glass-surface rounded-[14px] p-6">
               <div className="flex items-center gap-2 text-base font-medium text-[#F5F5F5]">
                 <RefreshCw strokeWidth={1.5} className="h-4 w-4 text-[#9298A5]" aria-hidden="true" />
-                <h2>Updating &amp; release notes</h2>
+                <h2>Updating, release notes &amp; source</h2>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#9298A5]">
                 To update YT Video Downloader, download the newest Installer or Portable ZIP and install or extract over your existing copy. Your settings and downloaded tools are preserved.
@@ -87,6 +100,15 @@ export default function DownloadPage() {
                   className="inline-flex items-center gap-1 font-medium text-[#F5F5F5] hover:text-[#648BFF]"
                 >
                   <span>All releases</span>
+                  <ArrowUpRight strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={GITHUB_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#F5F5F5] hover:text-[#648BFF]"
+                >
+                  <span>GitHub source code</span>
                   <ArrowUpRight strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>

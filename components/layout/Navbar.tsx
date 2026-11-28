@@ -11,6 +11,7 @@ import { GITHUB_REPO_URL, PRODUCT_NAME, withBasePath } from "@/lib/constants";
 const NAV_LINKS = [
   { label: "Features", href: "/features/" },
   { label: "Documentation", href: "/docs/" },
+  { label: "Guides", href: "/blog/" },
   { label: "FAQ", href: "/faq/" },
 ];
 
@@ -19,8 +20,8 @@ export function Navbar() {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
-    if (href === "/docs/") {
-      return pathname?.startsWith("/docs");
+    if (href === "/docs/" || href === "/blog/") {
+      return pathname?.startsWith(href.slice(0, -1));
     }
     return pathname === href || pathname === href.slice(0, -1);
   };

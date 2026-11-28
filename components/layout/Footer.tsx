@@ -64,6 +64,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/blog/"
+                  className="text-[#9298A5] transition-colors hover:text-[#F5F5F5]"
+                >
+                  Guides &amp; Tutorials
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/faq/"
                   className="text-[#9298A5] transition-colors hover:text-[#F5F5F5]"
                 >
@@ -132,7 +140,7 @@ export function Footer() {
             .
           </p>
           <p className="max-w-xl sm:text-right">
-            Disclaimer: Users must only download content they own, have explicit permission to download, or are otherwise legally authorized to download in accordance with applicable copyright laws and platform terms.
+            Disclaimer: YT Video Downloader is an independent open-source project and is not affiliated with YouTube or Google. Users must only download content they own, have explicit permission to download, or are otherwise legally authorized to download.
           </p>
         </div>
       </Container>

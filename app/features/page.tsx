@@ -1,16 +1,20 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Download } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { FeaturesSection } from "@/components/sections/FeaturesSection";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PRODUCT_NAME, withBasePath } from "@/lib/constants";
 import { buildMetadata } from "@/lib/metadata";
 import { getBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Features — 8K/4K Video, Playlist Inspector & MP3 Extraction",
+  title: "YT Video Downloader Features | Windows Desktop App",
   description:
-    "Explore YT Video Downloader features: quality selection up to 8K, YouTube playlist inspector, MP3 audio extraction, batch download queue, and automatic dependency setup.",
+    "Explore YT Video Downloader features: quality selection up to 8K, YouTube playlist inspector, MP3 extraction, batch queue with progress and ETA, and auto dependency setup.",
   path: "/features/",
+  absoluteTitle: true,
 });
 
 export default function FeaturesPage() {
@@ -22,22 +26,40 @@ export default function FeaturesPage() {
           { name: "Features", path: "/features/" },
         ])}
       />
-      <section className="relative overflow-hidden pt-14 pb-4 sm:pt-20">
+      <section className="relative overflow-hidden pt-10 pb-4 sm:pt-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[260px] bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(100,139,255,0.09),transparent_72%)]"
         />
         <Container className="relative">
+          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Features" }]} />
           <h1 className="animate-enter text-3xl font-medium tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl">
-            Features
+            YT Video Downloader features
           </h1>
           <p className="animate-enter-delay-1 mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
-            Everything included in YT Video Downloader—from resolution presets and playlist inspection to automatic dependency management.
+            Built with Python and PySide6 over yt-dlp, FFmpeg, and Deno—covering resolution presets up to 8K, playlist inspection, MP3 audio extraction, and live queue monitoring.
           </p>
         </Container>
       </section>
 
       <FeaturesSection showDetails showMoreLink={false} />
+
+      <section className="py-8 sm:py-12">
+        <Container>
+          <div className="glass-surface overflow-hidden rounded-[16px] p-2 sm:p-3">
+            <Image
+              src={withBasePath("/images/preview.png")}
+              alt={`${PRODUCT_NAME} interface highlighting Single Video and YouTube Playlist tabs, quality selector, and queue columns for progress, speed, and ETA`}
+              width={1920}
+              height={1020}
+              className="h-auto w-full rounded-[10px] border border-white/[0.06] object-cover"
+            />
+          </div>
+          <p className="mt-3 text-center text-xs text-[#687080]">
+            Main desktop window showing format presets, quality selection, and queue columns (title, preset, quality, size, progress, status, speed, ETA).
+          </p>
+        </Container>
+      </section>
 
       <section className="py-12 sm:py-16">
         <Container>

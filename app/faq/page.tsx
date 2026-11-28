@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -24,12 +25,13 @@ export default function FaqPage() {
           { name: "FAQ", path: "/faq/" },
         ])}
       />
-      <section className="relative overflow-hidden pt-14 pb-4 sm:pt-20">
+      <section className="relative overflow-hidden pt-10 pb-4 sm:pt-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[260px] bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(100,139,255,0.09),transparent_72%)]"
         />
         <Container className="relative">
+          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "FAQ" }]} />
           <h1 className="animate-enter text-3xl font-medium tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl">
             Frequently asked questions
           </h1>

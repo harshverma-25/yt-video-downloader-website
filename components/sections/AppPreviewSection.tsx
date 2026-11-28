@@ -24,9 +24,9 @@ export function AppPreviewSection() {
           </div>
           <Image
             src={withBasePath("/images/preview.png")}
-            alt={`${PRODUCT_NAME} desktop interface showing Single Video and YouTube Playlist tabs, format and quality selectors, and the Downloads Queue table`}
-            width={1366}
-            height={768}
+            alt={`${PRODUCT_NAME} Windows desktop interface showing Single Video and YouTube Playlist tabs, quality selector, and batch download queue`}
+            width={1920}
+            height={1020}
             priority
             className="h-auto w-full rounded-[10px] border border-white/[0.06] object-cover"
           />

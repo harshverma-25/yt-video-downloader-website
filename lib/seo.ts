@@ -7,6 +7,28 @@ import {
 } from "./constants";
 import { FAQ_ITEMS } from "./data";
 
+export function getWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: PRODUCT_NAME,
+    url: `${SITE_URL}/`,
+    description:
+      "Official website and documentation for YT Video Downloader, an open-source Windows desktop interface for yt-dlp.",
+  };
+}
+
+export function getProjectSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: PRODUCT_NAME,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/icons/yt-video-downloader.ico`,
+    sameAs: [GITHUB_REPO_URL],
+  };
+}
+
 export function getSoftwareApplicationSchema() {
   return {
     "@context": "https://schema.org",
@@ -18,14 +40,9 @@ export function getSoftwareApplicationSchema() {
     downloadUrl: DOWNLOAD_ASSETS.installer.url,
     softwareVersion: FALLBACK_VERSION.replace(/^v/, ""),
     operatingSystem: "Windows 10, Windows 11 (64-bit)",
-    applicationCategory: "MultimediaApplication",
+    applicationCategory: "DesktopApplication",
     license: "https://unlicense.org/",
     isAccessibleForFree: true,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
     screenshot: `${SITE_URL}/images/preview.png`,
     sameAs: [GITHUB_REPO_URL],
   };
@@ -60,4 +77,3 @@ export function getBreadcrumbSchema(
     })),
   };
 }
-

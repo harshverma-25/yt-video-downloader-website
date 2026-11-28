@@ -27,11 +27,11 @@ export function HeroSection() {
           </div>
 
           <h1 className="animate-enter-delay-1 mt-6 text-4xl font-medium tracking-[-0.035em] text-[#F5F5F5] sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
-            Download media. Keep it simple.
+            YT Video Downloader for Windows
           </h1>
 
           <p className="animate-enter-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-[#9298A5] sm:text-[17px]">
-            A straightforward Windows desktop application for managing supported media downloads, with quality selection, playlist support and a clean interface.
+            A simple Windows desktop interface for yt-dlp. Manage supported media downloads with quality selection, playlist support, audio extraction and a convenient download queue.
           </p>
 
           <div className="animate-enter-delay-3 mt-8 flex flex-wrap items-center justify-center gap-3">
