@@ -8,7 +8,7 @@ YT Video Downloader is distributed as pre-compiled 64-bit Windows releases. You 
 
 ## Downloading the installer or portable archive
 
-Download the edition that fits your workflow from the [Download page](/yt-video-downloader-website/download/) or directly from [GitHub Releases](https://github.com/harshverma-25/yt-video-downloader/releases/latest):
+Download the edition that fits your workflow from the [Download page](/download/) or directly from [GitHub Releases](https://github.com/harshverma-25/yt-video-downloader/releases/latest):
 
 | Edition | File Name | Best For |
 | --- | --- | --- |
