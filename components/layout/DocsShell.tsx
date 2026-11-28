@@ -1,0 +1,60 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Container } from "@/components/ui/Container";
+import type { DocMeta } from "@/lib/docs";
+
+interface DocsShellProps {
+  docs: DocMeta[];
+  activeSlug?: string;
+  children: ReactNode;
+}
+
+export function DocsShell({ docs, activeSlug, children }: DocsShellProps) {
+  return (
+    <section className="py-12 sm:py-16">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
+          {/* Sidebar */}
+          <aside aria-label="Documentation navigation">
+            <div className="rounded-[12px] border border-white/[0.08] bg-[#141720] p-4 lg:sticky lg:top-24">
+              <p className="px-2 text-xs font-semibold uppercase tracking-wider text-[#9298A5]">
+                Documentation
+              </p>
+              <nav className="mt-3 flex flex-col gap-1">
+                <Link
+                  href="/docs/"
+                  className={`rounded-[8px] px-2.5 py-2 text-sm transition-colors ${
+                    !activeSlug
+                      ? "bg-[#191D27] font-medium text-[#F5F5F5]"
+                      : "text-[#9298A5] hover:bg-[#191D27]/60 hover:text-[#F5F5F5]"
+                  }`}
+                >
+                  Overview
+                </Link>
+                {docs.map((doc) => {
+                  const isActive = activeSlug === doc.slug;
+                  return (
+                    <Link
+                      key={doc.slug}
+                      href={`/docs/${doc.slug}/`}
+                      className={`rounded-[8px] px-2.5 py-2 text-sm transition-colors ${
+                        isActive
+                          ? "bg-[#191D27] font-medium text-[#F5F5F5]"
+                          : "text-[#9298A5] hover:bg-[#191D27]/60 hover:text-[#F5F5F5]"
+                      }`}
+                    >
+                      {doc.title}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+          </aside>
+
+          {/* Main doc content */}
+          <div className="min-w-0">{children}</div>
+        </div>
+      </Container>
+    </section>
+  );
+}
