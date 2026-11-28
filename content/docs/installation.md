@@ -45,3 +45,4 @@ On first launch, YT Video Downloader checks for the required backend tools:
 3. **Deno**: JavaScript runtime used by yt-dlp for modern stream challenges.
 
 If any tool is missing, the app automatically downloads it over HTTPS into `%LOCALAPPDATA%\yt-video-downloader\bin` (installer) or `<app_dir>\data\bin` (portable), verifying SHA-256 hashes on fixed archives.
+

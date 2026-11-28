@@ -24,3 +24,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "/" ? 1 : route === "/download/" ? 0.9 : 0.7,
   }));
 }
+

@@ -152,3 +152,4 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Download the latest Windows Installer or Portable ZIP from GitHub Releases and install or extract over your existing copy. The underlying yt-dlp engine can also self-update directly.",
   },
 ];
+

@@ -51,3 +51,4 @@ If an issue persists, open a bug report on [GitHub Issues](https://github.com/ha
 - Your YT Video Downloader version.
 - Steps to reproduce the issue.
 - Relevant error lines from `debug.log` (avoid sharing personal paths or sensitive URLs if not needed).
+

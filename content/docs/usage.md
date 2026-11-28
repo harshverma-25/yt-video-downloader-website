@@ -47,3 +47,4 @@ All staged items appear in the **Downloads Queue** table with columns for `TITLE
 - Click **Start Download** to begin processing queued items.
 - Right-click any row in the queue to copy its link, open the output folder, or remove the item.
 - Use **Clear List** to reset the queue table.
+

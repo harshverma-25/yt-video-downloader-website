@@ -57,3 +57,4 @@ export function Accordion({ items }: AccordionProps) {
     </div>
   );
 }
+

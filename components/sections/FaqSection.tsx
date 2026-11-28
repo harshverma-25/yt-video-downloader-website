@@ -37,3 +37,4 @@ export function FaqSection({ showStandaloneLink = true }: FaqSectionProps) {
     </section>
   );
 }
+

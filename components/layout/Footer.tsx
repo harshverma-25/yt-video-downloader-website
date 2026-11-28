@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import {
   GITHUB_ISSUES_URL,
@@ -20,7 +21,7 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#F5F5F5]"
             >
-              <img
+              <Image
                 src={withBasePath("/icons/yt-video-downloader.ico")}
                 alt={`${PRODUCT_NAME} icon`}
                 width={20}
@@ -142,3 +143,4 @@ export function Footer() {
     </footer>
   );
 }
+

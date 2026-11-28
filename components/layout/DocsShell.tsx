@@ -58,3 +58,4 @@ export function DocsShell({ docs, activeSlug, children }: DocsShellProps) {
     </section>
   );
 }
+

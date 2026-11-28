@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Download, Menu, X, ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -36,7 +37,7 @@ export function Navbar() {
             className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F5F5F5] transition-opacity hover:opacity-90"
             onClick={() => setMobileOpen(false)}
           >
-            <img
+            <Image
               src={withBasePath("/icons/yt-video-downloader.ico")}
               alt={`${PRODUCT_NAME} icon`}
               width={24}
@@ -147,3 +148,4 @@ export function Navbar() {
     </header>
   );
 }
+

@@ -20,31 +20,36 @@ export function useLatestRelease(): ReleaseInfo {
   useEffect(() => {
     let active = true;
 
-    try {
-      const cached = sessionStorage.getItem(CACHE_KEY);
-      if (cached) {
-        const parsed = JSON.parse(cached) as ReleaseInfo & { timestamp: number };
-        if (Date.now() - parsed.timestamp < CACHE_TTL_MS && parsed.version) {
-          setRelease({
-            version: parsed.version,
-            publishedAt: parsed.publishedAt ?? null,
-          });
-          return;
+    async function loadLatestRelease() {
+      try {
+        const cached = sessionStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached) as ReleaseInfo & { timestamp: number };
+          if (Date.now() - parsed.timestamp < CACHE_TTL_MS && parsed.version) {
+            if (active) {
+              setRelease({
+                version: parsed.version,
+                publishedAt: parsed.publishedAt ?? null,
+              });
+            }
+            return;
+          }
         }
+      } catch {
+        // Ignore storage errors
       }
-    } catch {
-      // Ignore storage errors
-    }
 
-    fetch(GITHUB_API_LATEST_RELEASE, {
-      headers: { Accept: "application/vnd.github+json" },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data: { tag_name?: string; published_at?: string }) => {
+      try {
+        const res = await fetch(GITHUB_API_LATEST_RELEASE, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          tag_name?: string;
+          published_at?: string;
+        };
         if (!active || !data.tag_name) return;
+
         const next: ReleaseInfo = {
           version: data.tag_name,
           publishedAt: data.published_at ?? null,
@@ -58,10 +63,12 @@ export function useLatestRelease(): ReleaseInfo {
         } catch {
           // Ignore storage errors
         }
-      })
-      .catch(() => {
+      } catch {
         // Keep fallback version silently on network/rate-limit error
-      });
+      }
+    }
+
+    void loadLatestRelease();
 
     return () => {
       active = false;
