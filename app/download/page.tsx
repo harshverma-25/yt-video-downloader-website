@@ -18,22 +18,7 @@ const SHA256_COMMAND = `Get-FileHash .\\YT-Video-Downloader-Setup.exe -Algorithm
 export default function DownloadPage() {
   return (
     <>
-      <section className="relative overflow-hidden pt-14 pb-4 sm:pt-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[260px] bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(100,139,255,0.09),transparent_72%)]"
-        />
-        <Container className="relative">
-          <h1 className="animate-enter text-3xl font-medium tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl">
-            Download YT Video Downloader
-          </h1>
-          <p className="animate-enter-delay-1 mt-3 max-w-2xl text-base leading-relaxed text-[#9298A5]">
-            Pre-compiled 64-bit Windows builds distributed directly via GitHub Releases. No Python or development environment is required.
-          </p>
-        </Container>
-      </section>
-
-      <DownloadSection showAllReleasesPageLink={false} />
+      <DownloadSection showAllReleasesPageLink={false} headingAs="h1" />
 
       <section className="py-10 sm:py-12">
         <Container>

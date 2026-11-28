@@ -7,11 +7,14 @@ import { DOWNLOAD_ASSETS, GITHUB_RELEASES_URL } from "@/lib/constants";
 
 interface DownloadSectionProps {
   showAllReleasesPageLink?: boolean;
+  headingAs?: "h1" | "h2";
 }
 
 export function DownloadSection({
   showAllReleasesPageLink = true,
+  headingAs = "h2",
 }: DownloadSectionProps) {
+  const HeadingTag = headingAs;
   return (
     <section id="download" className="py-16 sm:py-24">
       <Container>
@@ -24,9 +27,9 @@ export function DownloadSection({
                   <ReleaseVersionText />
                 </span>
               </p>
-              <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
+              <HeadingTag className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
                 Download for Windows
-              </h2>
+              </HeadingTag>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9298A5] sm:text-base">
                 Choose between the standard Windows installer or the self-contained portable archive. Both target 64-bit Windows 10 and Windows 11.
               </p>
