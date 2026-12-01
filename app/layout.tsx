@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   icons: {
     icon: withBasePath("/icons/yt-video-downloader.ico"),
   },
+  verification: {
+    google: "PY29a5L_JB1hkhUnVjLqnisFAi3_x2B7bIo6twwJyJ8",
+  },
 };
 
 export default function RootLayout({
