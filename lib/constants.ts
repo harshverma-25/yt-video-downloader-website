@@ -26,7 +26,7 @@ export const DOWNLOAD_ASSETS = {
     fileName: "YT-Video-Downloader-Portable.zip",
     url: `${GITHUB_REPO_URL}/releases/latest/download/YT-Video-Downloader-Portable.zip`,
     description:
-      "Zero-installation archive. Extract anywhere (including USB drives). All settings and binaries stay inside the local data/ folder with zero registry footprint.",
+      "Zero-installation archive. Extract anywhere(including USB drives). All settings and binaries stay inside the local data/ folder with zero registry footprint.",
     storageNote: "<app_folder>\\data\\",
   },
 } as const;
